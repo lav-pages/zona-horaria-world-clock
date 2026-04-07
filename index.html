@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <meta name="description" content="World clock para comparar zonas horarias IANA." />
+  <title>Zona Horaria (World Clock)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="app-shell">
+    <header class="hero">
+      <span class="eyebrow">Tiempo y productividad</span>
+      <h1>Zona horaria (world clock)</h1>
+      <p class="lead">Agrega zonas IANA y compara la hora exacta frente a tu hora local.</p>
+    </header>
+
+    <section class="panel">
+      <div class="controls">
+        <div class="input-group">
+          <label for="zone-input">Zona IANA</label>
+          <input id="zone-input" list="zone-options" placeholder="Ej. America/Mexico_City" />
+          <datalist id="zone-options">
+            <option value="America/Mexico_City"></option>
+            <option value="America/New_York"></option>
+            <option value="America/Los_Angeles"></option>
+            <option value="America/Sao_Paulo"></option>
+            <option value="Europe/Madrid"></option>
+            <option value="Europe/London"></option>
+            <option value="Africa/Johannesburg"></option>
+            <option value="Asia/Dubai"></option>
+            <option value="Asia/Tokyo"></option>
+            <option value="Australia/Sydney"></option>
+          </datalist>
+        </div>
+        <button id="add-btn" class="btn btn-primary">Agregar zona</button>
+      </div>
+
+      <div id="status-msg" class="message" role="alert"></div>
+
+      <div class="zone-grid">
+        <article class="zone-card local">
+          <div class="zone-header">
+            <span class="zone-name">Hora local</span>
+          </div>
+          <div id="local-time" class="zone-time">--:--:--</div>
+          <div id="local-date" class="zone-meta">---</div>
+        </article>
+        <div id="zone-list" class="zone-list"></div>
+      </div>
+    </section>
+
+    <footer class="foot">Actualizacion cada segundo. Sin almacenamiento de zonas.</footer>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
